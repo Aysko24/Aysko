@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aysko | The Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            overscroll-behavior: none;
+            cursor: none; 
+        }
+        .header-font { font-family: 'Syncopate', sans-serif; }
+
+        @media (hover: none) and (pointer: coarse) {
+            #cursor, #cursor-dot { display: none !important; }
+            body { cursor: auto !important; }
+        }
+
+        #cursor {
+            width: 25px; height: 25px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+            mix-blend-mode: difference;
+        }
+
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 60%);
+            -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black 0%, transparent 60%);
+        }
+
+        .aysko-glow {
+            background: linear-gradient(90deg, #444, #fff, #444);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: aysko-shimmer 3s linear infinite;
+        }
+        @keyframes aysko-shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .pill-graphic {
+            width: 35px; height: 90px;
+            border-radius: 50px; border: 2px solid;
+            position: relative; transform: rotate(45deg);
+            margin-bottom: 2rem;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        @media (min-width: 768px) {
+            .pill-graphic { width: 45px; height: 110px; }
+        }
+        .pill-graphic::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 50%; background: currentColor;
+            border-radius: 46px 46px 0 0;
+        }
+
+        .shard-icon {
+            width: 60px; height: 60px;
+            background: white;
+            clip-path: polygon(50% 0%, 100% 30%, 80% 100%, 20% 100%, 0% 30%);
+            margin: 0 auto 2.5rem;
+            animation: floating 4s infinite ease-in-out;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 1; filter: drop-shadow(0 0 15px #fff); }
+        }
+
+        .hidden-section { display: none !important; }
+        .fade-step { animation: fadeEffect 0.5s ease forwards; }
+        @keyframes fadeEffect {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+        }
+
+        .aysko-btn {
+            position: relative; overflow: hidden;
+            transition: 0.3s;
+            touch-action: manipulation;
+        }
+        .aysko-btn:active { transform: scale(0.96); }
+
+        input, textarea {
+            background: rgba(255,255,255,0.03) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            border-radius: 0px !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="selection-none">
+
+    <div id="cursor"></div>
+    <div class="bg-grid" id="grid"></div>
+
+    <!-- STEP 1: HOOK -->
+    <section id="step-1" class="min-h-screen flex flex-col items-center justify-center text-center px-6 fade-step">
+        <span class="header-font text-zinc-700 text-[9px] md:text-[11px] tracking-[1.2em] mb-6 uppercase">System Check Alpha</span>
+        <h1 class="header-font text-4xl sm:text-5xl md:text-8xl mb-12 tracking-tighter leading-tight font-black uppercase">
+            YOUR REALITY IS A GIFT <br> FROM <span class="aysko-glow">Aysko.</span>
+        </h1>
+        <button onclick="goToStep('step-2')" class="aysko-btn bg-white text-black px-12 py-5 header-font text-[11px] font-black tracking-widest uppercase">
+            ENTER MY REALM
+        </button>
+    </section>
+
+    <!-- STEP 2: SPLIT PILL CHOICE -->
+    <section id="step-2" class="hidden-section min-h-screen w-full flex flex-col md:flex-row fade-step">
+        <div onclick="goToStep('black-path')" class="flex-1 bg-black border-b md:border-b-0 md:border-r border-zinc-900 flex flex-col items-center justify-center group cursor-pointer transition-colors duration-500 hover:bg-[#080000] p-12">
+            <div class="pill-graphic text-zinc-900 border-zinc-800 md:group-hover:text-red-950 md:group-hover:border-red-950 md:group-hover:rotate-[225deg]"></div>
+            <h2 class="header-font text-xl md:text-2xl text-zinc-700 md:group-hover:text-red-900 uppercase tracking-widest">Loser Path</h2>
+        </div>
+        <div onclick="goToStep('white-path')" class="flex-1 bg-[#050505] flex flex-col items-center justify-center group cursor-pointer transition-colors duration-500 hover:bg-zinc-900 p-12">
+            <div class="pill-graphic text-white border-white md:group-hover:rotate-[225deg] md:group-hover:drop-shadow-[0_0_15px_#fff]"></div>
+            <h2 class="header-font text-xl md:text-2xl text-white uppercase tracking-widest">Aysko Path</h2>
+        </div>
+    </section>
+
+    <!-- STEP 3-A: WHITE PATH -->
+    <section id="white-path" class="hidden-section min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center fade-step">
+        <div class="max-w-4xl w-full">
+            <h2 class="header-font text-3xl md:text-7xl text-white mb-6 uppercase font-black leading-tight">Aysko RECOGNIZED <br> YOUR POWER.</h2>
+            <p class="text-sm md:text-xl text-zinc-500 mb-16 tracking-widest font-light italic">"I don't waste my time with the weak."</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-20 text-left">
+                <div class="glass-card p-8 border-l-2 border-white">
+                    <h3 class="header-font text-white text-[10px] mb-4 uppercase">Dominance</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed uppercase">I teach you how to demand submission from your environment.</p>
+                </div>
+                <div class="glass-card p-8 border-l-2 border-zinc-700">
+                    <h3 class="header-font text-white text-[10px] mb-4 uppercase">Wealth</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed uppercase">Money is a game Aysko has already won. I provide the cheat codes.</p>
+                </div>
+                <div class="glass-card p-8 border-l-2 border-zinc-500">
+                    <h3 class="header-font text-white text-[10px] mb-4 uppercase">Legacy</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed uppercase">Build something immortal. Stop living for today.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-8">
+                <button onclick="goToStep('pricing')" class="aysko-btn bg-white text-black w-full md:w-auto px-16 py-6 header-font text-xs font-black uppercase tracking-widest">
+                    ACCESS THE ARCHIVE
+                </button>
+                <button onclick="goToStep('step-2')" class="text-zinc-600 hover:text-white transition-all header-font text-[9px] uppercase tracking-[0.5em] font-black">
+                    [ Change Pills ]
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 3-B: BLACK PATH -->
+    <section id="black-path" class="hidden-section min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center bg-[#050000] fade-step">
+        <div class="max-w-2xl">
+            <h2 class="header-font text-2xl md:text-5xl text-red-900 mb-6 uppercase">Aysko IS DISAPPOINTED.</h2>
+            <p class="text-lg md:text-3xl font-black mb-12 text-white uppercase italic underline underline-offset-8">"GET BACK ON TRACK BRO."</p>
+            
+            <div class="p-8 md:p-14 glass-card border-white/5 text-center">
+                <p class="header-font text-[10px] text-zinc-500 uppercase tracking-[0.4em] mb-12 italic">the goat gave u another chance dont waste it up</p>
+                <button onclick="goToStep('step-2')" class="aysko-btn border border-white text-white px-10 py-5 header-font text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black">
+                    TAKE ANOTHER CHANCE →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 4: ARCHIVE -->
+    <section id="pricing" class="hidden-section min-h-screen px-6 py-24 relative fade-step">
+        <button onclick="goToStep('white-path')" class="fixed top-6 left-6 z-50 text-zinc-600 bg-black/90 px-4 py-2 border border-zinc-800 header-font text-[8px] tracking-[0.3em] uppercase hover:text-white transition">
+            ← RETURN
+        </button>
+
+        <div class="max-w-6xl mx-auto">
+            <h2 class="header-font text-4xl md:text-8xl text-center mb-24 font-black uppercase tracking-tighter">ARCHIVE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-12 flex flex-col text-center">
+                    <span class="header-font text-zinc-500 text-[8px] uppercase mb-4 tracking-[0.5em]">Lv. 1</span>
+                    <h3 class="header-font text-white text-lg mb-8 uppercase font-bold">Initiate</h3>
+                    <div class="text-5xl font-black mb-12">$49</div>
+                    <button onclick="goToCheckout('Aysko Initiate')" class="aysko-btn w-full py-5 border border-white/10 hover:border-white header-font text-[9px] font-black uppercase tracking-widest">ACQUIRE</button>
+                </div>
+                <div class="bg-white p-12 flex flex-col text-center transform md:-translate-y-8 shadow-2xl">
+                    <span class="header-font text-zinc-400 text-[8px] uppercase mb-4 tracking-[0.5em]">Most Loyal</span>
+                    <h3 class="header-font text-black text-xl mb-8 uppercase font-black">Elite</h3>
+                    <div class="text-6xl font-black text-black mb-12">$149</div>
+                    <button onclick="goToCheckout('Aysko Elite')" class="aysko-btn w-full py-6 bg-black text-white hover:bg-zinc-900 header-font text-[9px] font-black uppercase tracking-[0.2em]">SECURE ELITE</button>
+                </div>
+                <div class="glass-card p-12 flex flex-col text-center">
+                    <span class="header-font text-zinc-500 text-[8px] uppercase mb-4 tracking-[0.5em]">Direct Node</span>
+                    <h3 class="header-font text-white text-lg mb-8 uppercase font-bold">Apex</h3>
+                    <div class="text-5xl font-black mb-12">$499</div>
+                    <button onclick="goToCheckout('Aysko Apex')" class="aysko-btn w-full py-5 border border-white/10 hover:border-white header-font text-[9px] font-black uppercase tracking-widest">BECOME GOAT</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 5: CHECKOUT -->
+    <section id="checkout" class="hidden-section min-h-screen px-6 py-24 fade-step">
+        <div class="max-w-xl mx-auto glass-card p-8 md:p-14 border-t-8 border-white">
+            <h2 id="checkout-plan-name" class="header-font text-xl md:text-3xl mb-8 uppercase font-black tracking-tighter leading-none">ALLEGIANCE</h2>
+            <form id="aysko-form" class="space-y-6">
+                <input type="hidden" name="Tier" id="plan-input">
+                <input type="text" name="name" placeholder="IDENTITY" required class="w-full p-4 font-black uppercase text-[11px] tracking-widest">
+                <input type="email" name="email" placeholder="SECURE EMAIL" required class="w-full p-4 font-black uppercase text-[11px] tracking-widest">
+                <div class="py-4 border-b border-white/10">
+                    <p class="header-font text-zinc-600 text-[8px] uppercase tracking-widest mb-2 text-left">Secure Node Active</p>
+                    <div class="flex justify-between items-center text-zinc-800 font-mono text-sm opacity-50 uppercase tracking-widest">
+                        <span>•••• •••• •••• ••••</span>
+                        <span>01 / 28</span>
+                    </div>
+                </div>
+                <textarea name="Aysko_Message" rows="4" placeholder="WORD FOR THE GOAT..." required class="w-full p-4 font-black uppercase text-[11px] tracking-widest resize-none"></textarea>
+                <button type="submit" id="submit-btn" class="aysko-btn w-full bg-white text-black py-6 header-font text-[11px] font-black uppercase tracking-[0.2em]">
+                    FINALIZE TRANSFER
+                </button>
+            </form>
+            <button onclick="goToStep('pricing')" class="mt-8 text-zinc-700 header-font text-[8px] uppercase block text-center w-full tracking-[1em] hover:text-white transition">Cancel</button>
+        </div>
+    </section>
+
+    <!-- STEP 6: SUCCESS -->
+    <section id="success-page" class="hidden-section min-h-screen flex flex-col items-center justify-center text-center px-6 fade-step">
+        <div class="max-w-4xl">
+            <div class="shard-icon"></div>
+            <h2 class="header-font text-3xl md:text-6xl text-white mb-6 uppercase font-black underline underline-offset-8">THANKS FOR YOUR PURCHASE.</h2>
+            <p class="header-font text-lg md:text-2xl text-zinc-500 mb-16 tracking-[0.2em] font-light italic uppercase">AND MESSAGE FOR THE GOAT, Aysko WILL RECEIVE YOUR MESSAGE.</p>
+            <button onclick="goToStep('step-1')" class="aysko-btn border border-zinc-900 text-zinc-700 px-14 py-5 header-font text-[10px] uppercase font-black tracking-widest hover:text-white hover:border-white">RETURN TO HOME</button>
+        </div>
+    </section>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        const grid = document.getElementById('grid');
+
+        const updatePos = (x, y) => {
+            if (cursor) { cursor.style.left = `${x - 12.5}px`; cursor.style.top = `${y - 12.5}px`; }
+            const xP = (x / window.innerWidth) * 100;
+            const yP = (y / window.innerHeight) * 100;
+            grid.style.setProperty('--x', `${xP}%`);
+            grid.style.setProperty('--y', `${yP}%`);
+        }
+
+        if ('ontouchstart' in window) { cursor.style.display = 'none'; document.body.style.cursor = 'auto'; }
+
+        window.addEventListener('mousemove', e => updatePos(e.clientX, e.clientY));
+        window.addEventListener('touchmove', e => updatePos(e.touches[0].clientX, e.touches[0].clientY));
+
+        function goToStep(id) {
+            const sections = ['step-1', 'step-2', 'white-path', 'black-path', 'pricing', 'checkout', 'success-page'];
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                sections.forEach(s => document.getElementById(s).classList.add('hidden-section'));
+                const t = document.getElementById(id);
+                if (id === 'step-2') t.style.display = 'flex';
+                else if (['pricing','checkout','success-page'].includes(id)) t.style.display = 'block';
+                else t.style.display = 'flex';
+                t.classList.remove('hidden-section');
+                document.body.style.opacity = '1';
+                window.scrollTo(0,0);
+            }, 400);
+        }
+
+        function goToCheckout(p) {
+            document.getElementById('checkout-plan-name').innerText = "JOIN: " + p;
+            document.getElementById('plan-input').value = p;
+            goToStep('checkout');
+        }
+
+        const form = document.getElementById('aysko-form');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const b = document.getElementById('submit-btn');
+            b.innerText = "AUTHENTICATING..."; b.disabled = true;
+            fetch('https://formspree.io/f/xojjvvqk', {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(() => goToStep('success-page'));
+        });
+    </script>
+</body>
+</html>
